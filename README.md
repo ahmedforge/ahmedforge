@@ -2,8 +2,6 @@
 
 Computer Science student at FAST-NUCES (expected 2028), building backend and full-stack applications with Python, FastAPI, PostgreSQL, and React.
 
-**Open to paid remote backend/full-stack internships, junior developer roles, and clearly scoped contracts.** Based in Pakistan and available to start immediately.
-
 ## Selected work
 
 | Project | What I built | Stack |
