@@ -1,28 +1,25 @@
 # Ahmed Ali Hassan
 
-Computer Science student at FAST-NUCES (expected 2028), building backend and full-stack applications with Python, FastAPI, PostgreSQL, and React.
+CS at FAST-NUCES ’28 · [LinkedIn](https://www.linkedin.com/in/ahmed-ali-hassan911/) · [Email](mailto:ahmedali.xhassan@gmail.com)
 
-## Selected work
+I build backend systems in Python and C++. To see where they break, I replay traffic spikes and stop workers mid-job.
 
-| Project | What I built | Stack |
-| --- | --- | --- |
-| [PDF RAG Workspace](https://github.com/ahmedforge/pdf-backend) | Document uploads, authenticated APIs, semantic retrieval, and streamed answers grounded in PDF text | React, FastAPI, PostgreSQL/pgvector, MiniLM, Groq |
-| [DistribuQueue](https://github.com/ahmedforge/distributed-task-queue) | PDF rendering workers and a live dashboard, with idempotency, retries, monitoring, and a local Kubernetes demo | React/TypeScript, FastAPI, PostgreSQL, Redis/SAQ, Docker, KEDA |
-| [Adaptive AI Study Coach](https://github.com/ahmedforge/adaptive-study-coach) | A diagnostic-to-practice workflow with semantic retrieval, generated questions, and deterministic grading | FastAPI, FAISS, SentenceTransformers, Gemini, MLflow |
+## [TinyServe](https://github.com/ahmedforge/tinyserve) · LLM scheduling
 
-[Try the hosted PDF workspace](https://white-grass-09deb0b00.1.azurestaticapps.net/) · [Rate limiter visualizer](https://github.com/ahmedforge/rate-limiter-visualizer)
+I built an inference simulator to study how short requests get stuck behind long ones. The scheduler runs in C++17, with a FastAPI gateway connected through pybind11.
 
-## Skills
+In a 120-request simulation, two tenants shared eight batch slots. Switching from FIFO to round-robin scheduling cut the quieter tenant’s p95 time to first token from **9.58 s to 1.30 s**.
 
-- **Languages:** Python, JavaScript, C++
-- **Web:** React, FastAPI, REST APIs, JWT authentication, WebSockets
-- **Data and AI:** PostgreSQL, pgvector, Redis, FAISS, embeddings, RAG, LLM APIs
-- **Delivery:** Git, Linux, Docker, GitHub Actions, Azure; local Kubernetes/KEDA
+[![Time to first token for the quieter tenant’s 32 requests. FIFO climbs to 10 seconds while fair rotation stays at or below 1.5 seconds. Open the interactive replay.](assets/tenant-fairness.svg)](https://ahmedforge.github.io/tinyserve/)
 
-I focus on making applications usable end to end: frontend behavior, API contracts, persistence, failure handling, and tests. My applied AI projects combine retrieval and generation with explicit application logic.
+**[Replay demo →](https://ahmedforge.github.io/tinyserve/)** · [Benchmarks](https://github.com/ahmedforge/tinyserve/blob/main/docs/benchmarks.md) · [C++ source](https://github.com/ahmedforge/tinyserve/blob/main/src/scheduler.cpp)
 
-## Contact
+## More projects
 
-[Email](mailto:ahmedali.xhassan@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ahmed-ali-hassan911/)
+**[DistribuQueue](https://github.com/ahmedforge/distributed-task-queue)** · A PDF rendering queue backed by PostgreSQL and Redis. When I stopped a worker mid-run, all four interrupted jobs recovered and produced valid ZIP files.
 
-Outside coding, I enjoy books and films.
+**[PDF Workspace](https://github.com/ahmedforge/pdf-backend)** · A React reader with pgvector search. [Ask a question about the sample PDF](https://white-grass-09deb0b00.1.azurestaticapps.net/) and follow a citation to the highlighted passage.
+
+**[Adaptive Study Coach](https://github.com/ahmedforge/adaptive-study-coach)** · A math practice app for FAST-NUCES students that uses a 12-question diagnostic to pick topics for revision.
+
+**[Rate Limiter Visualizer](https://github.com/ahmedforge/rate-limiter-visualizer)** · A terminal demo comparing token bucket, leaky bucket, and sliding window algorithms under identical traffic bursts.
